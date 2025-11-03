@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey You 🌼</title>
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;}
+  body {
+    height:100vh;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    transition:background 1s ease;
+  }
+
+  .section {
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    opacity:0;
+    transform:translateY(20px);
+    transition:all 1s ease;
+  }
+
+  .active {opacity:1;transform:translateY(0);z-index:10;}
+
+  .card {
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    text-align:center;
+    padding:40px 25px;
+    max-width:340px;
+    width:90%;
+    box-shadow:0 0 20px rgba(255,255,255,0.3);
+    animation:fadeIn 1.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  h1 {
+    font-size:2.3em;
+    text-shadow:0 0 10px #fff;
+    margin-bottom:15px;
+    animation:glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {text-shadow:0 0 10px #fff,0 0 20px #ff758c;}
+    to {text-shadow:0 0 20px #fff,0 0 30px #ff4d6d;}
+  }
+
+  p {
+    font-size:1.05em;
+    line-height:1.6;
+    margin-bottom:10px;
+  }
+
+  button {
+    background:#fff;
+    color:#ff4d6d;
+    border:none;
+    border-radius:20px;
+    padding:10px 25px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+  }
+
+  button:hover {
+    background:#ff4d6d;
+    color:#fff;
+    box-shadow:0 0 15px #fff;
+    transform:scale(1.05);
+  }
+
+  .emoji, .star, .laugh {
+    position:absolute;
+    font-size:22px;
+    opacity:0.9;
+  }
+
+  @keyframes floatUp {
+    0%{transform:translateY(0) scale(1);opacity:1;}
+    100%{transform:translateY(-100vh) scale(1.3);opacity:0;}
+  }
+
+  /* Funny Page */
+  #funny-page img {
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:0 0 20px #fff;
+    animation:bounce 2s ease-in-out infinite;
+    margin-bottom:20px;
+  }
+
+  @keyframes bounce {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-20px);}
+  }
+
+  .funny-text {
+    font-size:1.2em;
+    background:rgba(255,255,255,0.2);
+    padding:15px 25px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 15px rgba(255,255,255,0.2);
+    animation:fadeIn 2s ease;
+    text-align:center;
+    max-width:300px;
+  }
+
+  @media(max-width:480px){
+    h1{font-size:1.8em;}
+    p{font-size:0.95em;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<section id="page1" class="section active">
+  <div class="card">
+    <h1>Hey sunshine my Diwali ☀️</h1>
+    <p>I know today was tough… and I’m sorry again for repeating my mistake 💭</p>
+    <p>janii ajkee bohutt taa hoigesee but jetaa hoi gesee otaa baddeee mathaaa thkii soraideeeee</p>
+    <p>As Diwali ra sad hoyy , specially my Diwali must be happy always </p>
+    <p>You deserve smiles, not stress. Here’s something to lift you up 🌷</p>
+    <button onclick="nextPage()">Open Magic ✨</button>
+  </div>
+</section>
+
+<!-- Funny Page -->
+<section id="funny-page" class="section">
+  <h1>Now Laugh a Little 😜</h1>
+  <img src="./WhatsApp Image 2025-11-04 at 00.46.47.jpeg" alt="Funny You">
+  <img src="./IMG20220906190456.jpg" alt="Funny You">
+  <div class="funny-text">If this faces doesn’t make you laugh, I’ll send memes till you do 😂💛</div>
+  <button onclick="backPage()">Back 💫</button>
+</section>
+
+<script>
+  const page1=document.getElementById('page1');
+  const funny=document.getElementById('funny-page');
+
+  function nextPage(){
+    page1.classList.remove('active');
+    funny.classList.add('active');
+    document.body.style.background='linear-gradient(135deg,#a1c4fd,#c2e9fb)';
+  }
+
+  function backPage(){
+    funny.classList.remove('active');
+    page1.classList.add('active');
+    document.body.style.background='linear-gradient(135deg,#ff9a9e,#fad0c4)';
+  }
+
+  // Floating emojis + laughs
+  function createFloating(type){
+    const el=document.createElement('div');
+    el.classList.add(type);
+    if(type==='emoji') el.innerHTML=randomEmoji();
+    if(type==='laugh') el.innerHTML='🤣';
+    el.style.left=Math.random()*100+'vw';
+    el.style.animation=`floatUp ${(Math.random()*3+4)}s linear`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+  }
+
+  function randomEmoji(){
+    const emojis=['🌸','💛','🌷','🌻','💫'];
+    return emojis[Math.floor(Math.random()*emojis.length)];
+  }
+
+  // Floating animations
+  setInterval(()=>createFloating('emoji'),700);
+  setInterval(()=>createFloating('laugh'),900);
+</script>
+
+</body>
+</html>
